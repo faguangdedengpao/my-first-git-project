@@ -1,0 +1,62 @@
+# 1. 定义基础运算函数，每个函数负责一种运算
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    # 防止除以0，这里先抛个错误
+    if b == 0:
+        raise ZeroDivisionError("不能除以0！")
+    return a / b
+
+# 2. 做一个运算映射表，把符号和函数对应起来
+operations = {
+    '+': add,
+    '-': subtract,
+    '*': multiply,
+    '/': divide
+}
+
+# 3. 主程序
+def calculator():
+    print("=== 简易Python计算器 ===")
+    print("支持的运算：+ - * /")
+
+    # 输入第一个数字，带异常处理
+    while True:
+        try:
+            num1 = float(input("请输入第一个数字："))
+            break
+        except ValueError:
+            print("输入无效，请输入数字！")
+
+    # 输入运算符
+    while True:
+        op = input("请输入运算符（+ - * /）：")
+        if op in operations:
+            break
+        print("运算符无效，请输入 + - * / 中的一个！")
+
+    # 输入第二个数字
+    while True:
+        try:
+            num2 = float(input("请输入第二个数字："))
+            break
+        except ValueError:
+            print("输入无效，请输入数字！")
+
+    # 4. 执行运算并处理错误
+    try:
+        result = operations[op](num1, num2)
+        print(f"\n结果：{num1} {op} {num2} = {result}")
+    except ZeroDivisionError as e:
+        print(f"\n错误：{e}")
+
+# 运行计算器
+if __name__ == "__main__":
+    calculator()
